@@ -2,8 +2,9 @@ import { CITIES, UNIQUE_ISO2 } from "@/lib/cities";
 import { fetchLiveData } from "@/lib/worldbank";
 import CityRanker from "@/components/CityRanker";
 
-// ISR: rebuild at most once per 24 hours
-export const revalidate = 86400;
+// Cache served from CDN indefinitely; midnight-UTC cron hits /api/revalidate to purge it.
+// Fallback: if cron is missed, page auto-rebuilds after 25 hours.
+export const revalidate = 90000;
 
 export default async function Home() {
   let liveData: Record<string, import("@/lib/types").LiveCityData> = {};
